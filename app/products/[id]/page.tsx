@@ -4,14 +4,14 @@ import { formatPrice, getProductById, products } from "@/lib/products";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ id: String(p.id) }));
+interface PageProps {
+  params: Promise<{
+    id: string;
+  }>;
 }
 
-export default async function ProductDetail(
-  props: PageProps<"/products/[id]">,
-) {
-  const { id } = await props.params;
+export default async function ProductDetail({ params }: PageProps) {
+  const { id } = await params;
   const product = getProductById(Number(id));
   if (!product) notFound();
 
@@ -42,7 +42,7 @@ export default async function ProductDetail(
         <ProductImg img={product.image} alt={product.name} />
 
         <div className="flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 ">
             <span className="w-fit rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">
               {product.category}
             </span>
@@ -68,6 +68,7 @@ export default async function ProductDetail(
                 {product.rating.toFixed(1)}
               </span>
             </div>
+            <p className="flex flex-wrap">{product.description}</p>
           </div>
 
           <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
